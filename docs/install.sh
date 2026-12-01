@@ -16,10 +16,10 @@ main() {
             sha256=eefd3e6676ded0aa359f36164fc98a6518fe118134858c80d00897ac7a60fad0
             ;;
         qplay)
-            version=1.4.5
+            version=1.4.6
             file=qplay-linux-x64.tar.gz
-            size=189084294
-            sha256=76ba694054f1dac50813aab7d894570d76439496e589e0ce491ed66339c0b97a
+            size=189106658
+            sha256=c1286da1fb95250111c74451fce50bb5ac8932eb2edf1c1cda1f631e8c056be3
             ;;
         qcatch)
             version=1.3.9
