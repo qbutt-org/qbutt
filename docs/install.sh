@@ -22,10 +22,10 @@ main() {
             sha256=c1286da1fb95250111c74451fce50bb5ac8932eb2edf1c1cda1f631e8c056be3
             ;;
         qcatch)
-            version=1.3.9
+            version=1.3.10
             file=qcatch-linux-x64.tar.gz
-            size=118764350
-            sha256=9f32b8568139f0083c5f0b59d89eb288b49953ac4fd221df79ac365faf9c9dea
+            size=118762497
+            sha256=9c148b399e9eaf859c6e6ff26a3dd527134cfc1de82cb7a4295d36e62e6f930c
             ;;
         *)
             printf '%s\n' 'Choose qbutt, qplay or qcatch.' >&2
