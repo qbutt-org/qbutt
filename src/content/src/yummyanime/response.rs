@@ -2,6 +2,7 @@
 
 use std::collections::{BTreeMap, HashSet};
 
+use percent_encoding::percent_decode_str;
 use serde::Deserialize;
 use url::Url;
 
@@ -61,12 +62,12 @@ impl Anime {
             || !label(&self.title, 2048)
             || self.anime_url.is_empty()
             || self.anime_url.len() > 256
-            || self.anime_url.split('-').any(|part| {
-                part.is_empty()
-                    || !part
-                        .bytes()
-                        .all(|byte| byte.is_ascii_lowercase() || byte.is_ascii_digit())
-            })
+            || !percent_decode_str(&self.anime_url)
+                .decode_utf8()
+                .is_ok_and(|slug| {
+                    slug.chars()
+                        .all(|c| c.is_alphanumeric() || matches!(c, '-' | '–' | '—'))
+                })
         {
             return Err(Error::InvalidResponse(
                 "invalid publication identity or title",
@@ -112,12 +113,10 @@ impl Anime {
     }
 
     pub(super) fn publication_url(&self, origin: &Url) -> Url {
-        let mut url = origin.clone();
-        url.path_segments_mut()
-            .expect("fixed YummyAnime origin")
-            .clear()
-            .extend(["catalog", "item", &self.anime_url]);
-        url
+        // The API already escapes punctuation in the slug.
+        origin
+            .join(&format!("/catalog/item/{}", self.anime_url))
+            .expect("validated catalogue slug")
     }
 
     pub(super) fn into_work(self, origin: &Url, needs_inspection: bool) -> Result<Work> {

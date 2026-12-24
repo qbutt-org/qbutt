@@ -331,15 +331,18 @@ fn video_url(scode: &str, origin: &Url, id: u64) -> Result<Url> {
     let url = origin
         .join(iframe.value().attr("src").expect("selected video src"))
         .map_err(|_| Error::UnsafeAddress)?;
-    if url.origin() != origin.origin()
-        || url.path() != "/video.php"
-        || url.fragment().is_some()
-        || url.query_pairs().collect::<Vec<_>>()
-            != [
-                ("id".into(), id.to_string().into()),
-                ("cat".into(), "1,5".into()),
-            ]
-    {
+    validate_https_url(&url)?;
+    let mut fields = url.query_pairs();
+    let valid = url.origin() == origin.origin()
+        && url.path() == "/video.php"
+        && fields
+            .next()
+            .is_some_and(|(key, value)| key == "id" && value == id.to_string())
+        && fields
+            .next()
+            .is_some_and(|(key, value)| key == "cat" && value.split(',').all(canonical_decimal))
+        && fields.next().is_none();
+    if !valid {
         return Err(Error::InvalidResponse("invalid AniTokyo video address"));
     }
     Ok(url)

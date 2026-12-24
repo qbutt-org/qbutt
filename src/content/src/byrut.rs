@@ -2,6 +2,7 @@ use std::collections::{BTreeMap, HashSet};
 
 use reqwest::header::{HeaderMap, HeaderValue, USER_AGENT};
 use scraper::{ElementRef, Html, Selector};
+use serde::Deserialize;
 use url::Url;
 
 use crate::browser::{BrowserChoice, BrowserError, BrowserHandle};
@@ -50,14 +51,25 @@ impl ByRut {
             return Ok(Vec::new());
         }
 
-        let mut url = self.origin.join("/index.php").expect("fixed search path");
-        url.query_pairs_mut()
-            .append_pair("do", "search")
-            .append_pair("subaction", "search")
-            .append_pair("story", query);
+        let mut url = self
+            .origin
+            .join("/engine/ajax/controller.php")
+            .expect("fixed search path");
+        url.query_pairs_mut().extend_pairs([
+            ("mod", "game_search"),
+            ("action", "suggest"),
+            ("q", query),
+        ]);
         let mut session = SourceSession::anonymous(self.origin.clone())?;
-        let body = self.document(url, &mut session, browser, choice).await?;
-        search(&body, &self.origin, query)
+        let results: SearchResults = match self.http.session_json(url.clone(), &mut session).await {
+            Err(Error::HttpStatus(403 | 503)) => {
+                self.borrow_browser(&mut session, browser, choice, url.clone())
+                    .await?;
+                self.http.session_json(url, &mut session).await?
+            }
+            result => result?,
+        };
+        results.works(&self.origin)
     }
 
     pub async fn inspect(
@@ -319,49 +331,57 @@ fn torrent_response(response: SourceDocument, expected: &Url) -> Result<TorrentM
     TorrentMetadata::new(response.body)
 }
 
-fn search(body: &str, origin: &Url, query: &str) -> Result<Vec<Work>> {
-    let document = Html::parse_document(body);
-    let root = document.root_element();
-    let search = unique(root, "#fullsearch input[name='story']")?;
-    if search.attr("value") != Some(query) {
-        return Err(Error::InvalidResponse("ByRut search query changed"));
-    }
-    let mut seen = HashSet::new();
-    let mut works = Vec::new();
-    for row in root.select(&selector("#dle-content a.search_res[href]")) {
-        if seen.len() >= 100 {
-            return Err(Error::InvalidResponse("excessive ByRut search results"));
-        }
-        let (reference, url) = publication(required(row, "href")?, origin)?;
-        if !seen.insert(reference.clone()) {
-            return Err(Error::InvalidResponse("duplicate ByRut publication"));
-        }
-        if let Some(status) = optional(row, ".status-badge--ann")?
-            && checked_text(status)? == "Нет раздачи"
+#[derive(Deserialize)]
+struct SearchResults {
+    items: Vec<SearchItem>,
+    total: usize,
+}
+
+#[derive(Deserialize)]
+struct SearchItem {
+    id: u64,
+    url: String,
+    title: String,
+    year: Option<String>,
+    poster: Option<String>,
+    no_torrent: bool,
+}
+
+impl SearchResults {
+    fn works(self, origin: &Url) -> Result<Vec<Work>> {
+        if self.items.len() > 100
+            || self.items.len() > self.total
+            || self.items.is_empty() && self.total != 0
         {
-            continue;
+            return Err(Error::InvalidResponse("invalid ByRut search count"));
         }
-        let title = checked_text(unique(row, ".search_res_title")?)?;
-        let mut work = work(reference, url, title, true);
-        work.description = optional(row, ".search_res_sub .js-ver")?
-            .map(checked_text)
-            .transpose()?;
-        work.cover = optional(row, ".search_res_img img[src]")?
-            .map(|image| image_url(required(image, "src")?, origin))
-            .transpose()?;
-        works.push(work);
-    }
-    if seen.is_empty() {
-        let message = optional(root, ".search-page__feedback .berrors_text")?
-            .map(checked_text)
-            .transpose()?;
-        if !message
-            .is_some_and(|message| message.starts_with("По вашему запросу ничего не найдено"))
-        {
-            return Err(Error::InvalidResponse("missing ByRut search results"));
+        let mut seen = HashSet::new();
+        let mut works = Vec::new();
+        for item in self.items {
+            if item.no_torrent {
+                continue;
+            }
+            let (reference, url) = publication(&item.url, origin)?;
+            if !reference.id.starts_with(&format!("{}-", item.id)) || !seen.insert(item.id) {
+                return Err(Error::InvalidResponse("invalid ByRut search identity"));
+            }
+            if item.title.trim().is_empty()
+                || item.title.len() > 2048
+                || item.title.chars().any(char::is_control)
+            {
+                return Err(Error::InvalidResponse("invalid ByRut title"));
+            }
+            let mut work = work(reference, url, item.title, true);
+            work.year = item.year.and_then(|year| year.parse().ok());
+            work.cover = item
+                .poster
+                .filter(|url| !url.is_empty())
+                .map(|url| image_url(&url, origin))
+                .transpose()?;
+            works.push(work);
         }
+        Ok(works)
     }
-    Ok(works)
 }
 
 struct ParsedRelease {

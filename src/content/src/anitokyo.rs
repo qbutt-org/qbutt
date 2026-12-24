@@ -3,7 +3,7 @@ mod response;
 use reqwest::header::HeaderMap;
 use url::Url;
 
-use crate::http::SourceHttp;
+use crate::http::{SourceHttp, public_media_url};
 use crate::kodik::{self, KodikVideo};
 use crate::{Error, PublicationRef, ResolvedContent, Result, VariantRef, VariantSelector, Work};
 
@@ -61,6 +61,14 @@ impl AniTokyo {
 
         let html = self.http.html(video.url.clone()).await?;
         let player = response::player(&html, &self.origin)?;
+        if player.host_str() == Some("vk.com") && player.path() == "/video_ext.php" {
+            return Ok(ResolvedContent::ExternalVideo {
+                reference: selected.clone(),
+                title: publication.work.title,
+                source_url: publication.work.url,
+                url: public_media_url(player.as_str()).await?,
+            });
+        }
         if player.host_str() != Some("kodikplayer.com") {
             return Err(Error::UnsupportedAcquisition(
                 "AniTokyo player is not supported",

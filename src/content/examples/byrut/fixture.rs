@@ -175,56 +175,42 @@ fn response(
     headers: &str,
     form: &[u8],
 ) -> (&'static str, &'static str, Vec<u8>) {
-    let query = url
-        .query_pairs()
-        .find(|(name, _)| name == "story")
-        .map(|(_, value)| value.into_owned());
-    if url.path() == "/index.php" && query.is_some() {
-        let query = query.unwrap();
+    if url.path() == "/engine/ajax/controller.php"
+        && url
+            .query()
+            .is_some_and(|q| q.starts_with("mod=game_search&action=suggest&q="))
+    {
+        use serde_json::json;
+        let query = url.query_pairs().last().unwrap().1;
         if query == "challenge" {
             return ("403 Forbidden", "text/html", b"error".to_vec());
         }
-        let shown = if query == "mismatch" { "other" } else { &query };
         let link = if query == "foreign" {
             "https://clone.example/42-generated-legal.html".into()
         } else {
             format!("{origin}42-generated-legal.html")
         };
-        let row = format!(
-            "<a class=\"search_res\" href=\"{link}\"><span class=\"search_res_title\">Generated Legal</span><div class=\"search_res_sub\"><span class=\"js-ver\">v 1.2</span></div></a>"
-        );
-        let unreleased = format!(
-            r#"<a class="search_res" href="{origin}46-unreleased.html">
-                <span class="search_res_title">Unreleased legal fixture</span>
-                <span class="status-badge status-badge--ann">Нет раздачи</span>
-            </a>"#
-        );
-        let result = match query.as_str() {
-            "empty" | "source-error" | "missing-results" => String::new(),
-            "unreleased" => unreleased,
-            "mixed" => format!("{row}{unreleased}"),
-            "duplicate" => row.repeat(2),
-            _ => row,
+        let row = json!({
+            "id": if query == "mismatch" { 43 } else { 42 },
+            "url": link, "title": "Generated Legal", "year": "2023", "no_torrent": false,
+        });
+        let unreleased = json!({
+            "id": 46, "url": "/46-unreleased.html", "title": "Unreleased", "no_torrent": true,
+        });
+        let response = match query.as_ref() {
+            "empty" => json!({"items": [], "total": 0}),
+            "source-error" => json!({"error": "temporarily unavailable"}),
+            "missing-results" => json!({"items": [], "total": 1}),
+            "unreleased" => json!({"items": [unreleased], "total": 1}),
+            "mixed" => json!({"items": [row, unreleased], "total": 2}),
+            "duplicate" => json!({"items": [row, row], "total": 2}),
+            _ => json!({"items": [row], "total": 1}),
         };
-        let feedback = match query.as_str() {
-            "empty" => {
-                r#"<div class="search-page__feedback"><div class="berrors_text">По вашему запросу ничего не найдено. Попробуйте изменить или сократить запрос.</div></div>"#
-            }
-            "source-error" => {
-                r#"<div class="search-page__feedback"><div class="berrors_text">Поиск временно недоступен.</div></div>"#
-            }
-            _ => "",
-        };
-        let body = format!(
-            r#"<html><main>
-                <div id="dle-content">
-                    <form id="fullsearch"><input name="story" value="{shown}"></form>
-                    {result}
-                </div>
-                {feedback}
-            </main></html>"#
+        return (
+            "200 OK",
+            "application/json",
+            response.to_string().into_bytes(),
         );
-        return ("200 OK", "text/html; charset=utf-8", body.into_bytes());
     }
     if url.path().ends_with(".html") {
         if url.path() == "/45-missing.html" {

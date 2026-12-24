@@ -3,19 +3,19 @@
   "products": {
     "qplay": {
       "repository": "https://github.com/qbutt-org/qplay.git",
-      "commit": "e339860cf2d52511be4941aec95ce8c8c4499e9e",
-      "version": "1.4.4",
+      "commit": "cd15852b62951ad8d9c96a88fe0531a11f024aaf",
+      "version": "1.4.6",
       "protocolVersion": 1,
       "artifacts": {
         "setup": {
-          "url": "https://github.com/qbutt-org/qplay/releases/download/v1.4.4/qplay-setup.exe",
-          "size": 116312502,
-          "sha256": "e2cf105df405b0e3ae082526623704f95d09f23df60555bb66bd65a4756490e2"
+          "url": "https://github.com/qbutt-org/qplay/releases/download/v1.4.6/qplay-setup.exe",
+          "size": 116326659,
+          "sha256": "1c02fe4218b0b989357d11bd05970ab73e42caaa8389838ddadcea171523ee19"
         },
         "portable": {
-          "url": "https://github.com/qbutt-org/qplay/releases/download/v1.4.4/qplay-portable.zip",
-          "size": 154520226,
-          "sha256": "6832c073f8e9b08bfe895a8a83dfd4c70e7493d8871a90ece5c316b8a3273915"
+          "url": "https://github.com/qbutt-org/qplay/releases/download/v1.4.6/qplay-portable.zip",
+          "size": 154548680,
+          "sha256": "3c20f59a1f47ed2e0b143bc2233e87d593a7a6acef66d5ffc34aeda52bb972e5"
         },
         "runtimeSources": {
           "url": "https://github.com/qbutt-org/qplay/releases/download/v1.4.0-sources/qplay-native-framegen-windows-runtime-sources.zip",
@@ -23,9 +23,9 @@
           "sha256": "b08be7206c37fbada0c04f1d0103b4bf71c5e6a4b5b8774b00fb2155957750c5"
         },
         "linuxPortable": {
-          "url": "https://github.com/qbutt-org/qplay/releases/download/v1.4.4/qplay-linux-x64.zip",
-          "size": 189334114,
-          "sha256": "070cc4fc27ce1b56250f919e324aca43612d568cf3188135fcccc716ecc11252"
+          "url": "https://github.com/qbutt-org/qplay/releases/download/v1.4.6/qplay-linux-x64.zip",
+          "size": 189352088,
+          "sha256": "b379aed39666df4b0e8a91442f9a37fb5ce1e82474ecd0aca1311ec4f2732e7c"
         },
         "linuxRuntimeSources": {
           "url": "https://github.com/qbutt-org/qplay/releases/download/v1.4.1/qplay-linux-runtime-sources.zip",
@@ -36,19 +36,19 @@
     },
     "qcatch": {
       "repository": "https://github.com/qbutt-org/qcatch.git",
-      "commit": "514f778a30a655aaa552aceb6a8d0c1174301b0d",
-      "version": "1.3.8",
+      "commit": "f8872b9c1f001d863a301eaa71746a51da200831",
+      "version": "1.3.10",
       "protocolVersion": 1,
       "artifacts": {
         "setup": {
-          "url": "https://github.com/qbutt-org/qcatch/releases/download/v1.3.8/qcatch-setup.exe",
-          "size": 10605878,
-          "sha256": "c36db7520874998d8ca2711d495b3391ad50a0ee61c27f277165267911c2d47b"
+          "url": "https://github.com/qbutt-org/qcatch/releases/download/v1.3.10/qcatch-setup.exe",
+          "size": 10606343,
+          "sha256": "d1a73e04df86200726d90ba68370742813186e3734b6a95f7afa4aef8bc2cf95"
         },
         "portable": {
-          "url": "https://github.com/qbutt-org/qcatch/releases/download/v1.3.8/qcatch-portable.zip",
-          "size": 13226860,
-          "sha256": "a7cb932d6fead19793a4184512f8d3d6c9a222f4bf2369208e157f566b8a8aac"
+          "url": "https://github.com/qbutt-org/qcatch/releases/download/v1.3.10/qcatch-portable.zip",
+          "size": 13226026,
+          "sha256": "3521cccf4bf723a3317819ec082a1b85621cd443a51232cbaf2bc40b479c9148"
         },
         "runtimeSources": {
           "url": "https://github.com/qbutt-org/qcatch/releases/download/v1.3.0-sources/qcatch-1.3.0-runtime-sources.zip",
@@ -56,9 +56,9 @@
           "sha256": "1135da99a01a961b377314cbf00abb3cfa5800ffb5e585295756a3b49b5a19bc"
         },
         "linuxPortable": {
-          "url": "https://github.com/qbutt-org/qcatch/releases/download/v1.3.8/qcatch-linux-x64.zip",
-          "size": 120785318,
-          "sha256": "bc785ba48d84bd8d1801312e8f85abee8d4b5e771eb5cf0f84aec437e593b106"
+          "url": "https://github.com/qbutt-org/qcatch/releases/download/v1.3.10/qcatch-linux-x64.zip",
+          "size": 120785688,
+          "sha256": "34bad09fedf81e3d8aa389ad6c4ab12caeee58d06f0e5d6d222e7fa8efe57977"
         },
         "linuxRuntimeSources": {
           "url": "https://github.com/qbutt-org/qcatch/releases/download/v1.3.0-sources/qcatch-1.3.0-linux-runtime-sources.zip",
@@ -528,7 +528,7 @@
     "buildDistribution": "Ubuntu 24.04",
     "qt": {
       "version": "6.12.0",
-      "webEngineVersion": "6.140.0-rc",
+      "webEngineVersion": "6.140.0",
       "archives": [
         {
           "file": "6.12.0-0-202609280346qtpositioning-Linux-RHEL_9_6-GCC-Linux-RHEL_9_6-X86_64.7z",
@@ -601,11 +601,11 @@
           "vendorSha1": "e8ca1caa798c902eb6bf1aab81a3ea52b6f16714"
         },
         {
-          "file": "6.12.0-0-202609281005qtwebengine-Linux-RHEL_9_6-GCC-Linux-RHEL_9_6-X86_64.7z",
-          "url": "https://download.qt.io/online/qtsdkrepository/linux_x64/extensions/qtwebengine/6120/61400/x86_64/extensions.qtwebengine.6120.61400.linux_gcc_64/6.12.0-0-202609281005qtwebengine-Linux-RHEL_9_6-GCC-Linux-RHEL_9_6-X86_64.7z",
-          "size": 130438145,
-          "sha256": "dd7a7a1062152038bf37a3ab995d765b313112efca561c9041a6fe9c1951cb0d",
-          "vendorSha1": "df1668503cc0981087b2b003fea4a1df1ad15ae3"
+          "file": "6.12.0-0-202611110526qtwebengine-Linux-RHEL_9_6-GCC-Linux-RHEL_9_6-X86_64.7z",
+          "url": "https://download.qt.io/online/qtsdkrepository/linux_x64/extensions/qtwebengine/6120/61400/x86_64/extensions.qtwebengine.6120.61400.linux_gcc_64/6.12.0-0-202611110526qtwebengine-Linux-RHEL_9_6-GCC-Linux-RHEL_9_6-X86_64.7z",
+          "size": 130769493,
+          "sha256": "5d6fc3a04e1d537021780a77b33e209eec3095d41c6bf9b5415ed5d4d9169a40",
+          "vendorSha1": "3af8f39432f713c5f64041079fa5e512a3e3f60a"
         },
         {
           "file": "6.12.0-0-202609280346qtsvg-Linux-RHEL_9_6-GCC-Linux-RHEL_9_6-X86_64.7z",
@@ -619,14 +619,14 @@
       "directory": "gcc_64",
       "webEngineSourceSbom": "qtwebengine-6.140.0.spdx.json",
       "webEngineSource": {
-        "vendorBuild": "6.12.0-0-202609281005",
+        "vendorBuild": "6.12.0-0-202611110526",
         "vendorPackage": "extensions.qtwebengine.6120.61400.src",
         "vendorFeed": "https://download.qt.io/online/qtsdkrepository/all_os/extensions/qtwebengine/6120/61400/src_doc_examples/Updates.xml",
-        "url": "https://download.qt.io/online/qtsdkrepository/all_os/extensions/qtwebengine/6120/61400/src_doc_examples/extensions.qtwebengine.6120.61400.src/6.12.0-0-202609281005qtwebengine-everywhere-src-6.140.0.tar.xz",
-        "size": 584649116,
-        "sha256": "141e9b230e5ec9ee65a7357ca4b87d702e4badc515289eeade1047a788bb96e7",
-        "vendorSha1": "0c0fddbfb4daf3da64d9c323ff1d81db53152901",
-        "archiveRevision": "d505fc23640d2bd6345e6483eb73daf4e19f5829"
+        "url": "https://download.qt.io/online/qtsdkrepository/all_os/extensions/qtwebengine/6120/61400/src_doc_examples/extensions.qtwebengine.6120.61400.src/6.12.0-0-202611110526qtwebengine-everywhere-src-6.140.0.tar.xz",
+        "size": 586293992,
+        "sha256": "bb00fb3f2475122ecde4b52b294cee34c3404fb9a6c3fb1b6150a7e85e938898",
+        "vendorSha1": "b8b919c9e7cdc380b0a811d964a4653b623b288c",
+        "archiveRevision": "e081473af432e2b09d17caa3ca3bffd45992a0bd"
       }
     },
     "bun": {

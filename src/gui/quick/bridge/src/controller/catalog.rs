@@ -373,36 +373,7 @@ impl Catalog {
                 let resolved = match reference.publication.source {
                     Source::AniLiberty => self.aniliberty.resolve(reference).await,
                     Source::AniTokyo => self.anitokyo.resolve(reference).await,
-                    Source::YummyAnime => match self.yummyanime.resolve(reference).await? {
-                        ResolvedContent::ExternalVideo {
-                            reference,
-                            title,
-                            url,
-                            source_url,
-                        } if reference.supports_video_acquisition() => {
-                            let browser = self
-                                .browser
-                                .handle()
-                                .await
-                                .map_err(qbutt_content::Error::BrowserSession)?;
-                            let media = resolve_external_video(
-                                &browser, choice, &reference, url, source_url,
-                            )
-                            .await
-                            .map_err(|error| match error {
-                                ExternalVideoError::Content(error) => error,
-                                ExternalVideoError::Browser(error) => {
-                                    qbutt_content::Error::BrowserSession(error)
-                                }
-                            })?;
-                            Ok(ResolvedContent::BrowserVideo {
-                                reference,
-                                title,
-                                media,
-                            })
-                        }
-                        resolved => Ok(resolved),
-                    },
+                    Source::YummyAnime => self.yummyanime.resolve(reference).await,
                     Source::AnimeSpirit => self.animespirit.resolve(reference).await,
                     Source::RuTor => self.rutor.resolve(reference).await,
                     Source::RuTracker => {
@@ -478,6 +449,35 @@ impl Catalog {
                     | Source::Syosetu
                     | Source::Estar => Err(qbutt_content::Error::InvalidReference),
                 }?;
+                let resolved = match resolved {
+                    ResolvedContent::ExternalVideo {
+                        reference,
+                        title,
+                        url,
+                        source_url,
+                    } if reference.supports_video_acquisition() => {
+                        let browser = self
+                            .browser
+                            .handle()
+                            .await
+                            .map_err(qbutt_content::Error::BrowserSession)?;
+                        let media =
+                            resolve_external_video(&browser, choice, &reference, url, source_url)
+                                .await
+                                .map_err(|error| match error {
+                                    ExternalVideoError::Content(error) => error,
+                                    ExternalVideoError::Browser(error) => {
+                                        qbutt_content::Error::BrowserSession(error)
+                                    }
+                                })?;
+                        ResolvedContent::BrowserVideo {
+                            reference,
+                            title,
+                            media,
+                        }
+                    }
+                    other => other,
+                };
                 Ok(SourceResponse::Resolve(resolved))
             }
             SourceOperation::Chapters(reference) => {

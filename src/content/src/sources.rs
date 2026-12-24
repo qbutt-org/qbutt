@@ -255,6 +255,10 @@ impl SourceOperation {
         match self {
             operation if operation.source() == Source::VkVideo => Source::VkVideo.site_url(),
             Self::Resolve(VariantRef {
+                selector: VariantSelector::AniTokyoVideo { .. },
+                ..
+            }) => Source::VkVideo.site_url(),
+            Self::Resolve(VariantRef {
                 selector: VariantSelector::YummyAnimeVideo { player, .. },
                 ..
             }) if player == "Плеер VK" => Source::VkVideo.site_url(),

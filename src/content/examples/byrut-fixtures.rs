@@ -66,7 +66,7 @@ async fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
     assert_eq!(found.len(), 1);
     assert_eq!(found[0].reference.id, "42-generated-legal");
     assert!(found[0].needs_inspection);
-    assert_eq!(found[0].description.as_deref(), Some("v 1.2"));
+    assert_eq!(found[0].year, Some(2023));
     let work = provider
         .inspect(&found[0].reference, None, browser::BrowserChoice::Auto)
         .await?;

@@ -17,6 +17,9 @@ pub(super) struct Forums {
 
 impl Forums {
     pub(super) fn parse(body: &str) -> Result<Self> {
+        const VIDEO: &str = "Трекер: Видео (Кино, Театр, Муз.видео)";
+        const FAMILY: &str = "Трекер: Всё для детей и родителей";
+
         let document = Html::parse_document(body);
         let form = unique(document.root_element(), "form#search_form")?;
         let list = unique(form, "select#fs[name='f[]']")?;
@@ -25,34 +28,23 @@ impl Forums {
         let mut movie_boundary = false;
         for group in list.select(&selector("optgroup[label]")) {
             let label = required(group, "label")?.trim();
-            if !matches!(
-                label,
-                "Трекер: Видео. Кино, Театр, Муз.видео"
-                    | "Трекер: Всё для детей и родителей"
-                    | "Трекер: Программы, Операционные системы"
-            ) {
-                continue;
-            }
+            let destination = match label {
+                VIDEO | FAMILY => &mut movies,
+                "Трекер: Программы, Операционные системы" => {
+                    &mut software
+                }
+                _ => continue,
+            };
             for option in group.select(&selector("option[value]")) {
                 let name = text(option);
-                if label == "Трекер: Видео. Кино, Театр, Муз.видео"
-                    && name == "Театр и Музыкальное видео"
-                {
+                if label == VIDEO && name == "Театр и Музыкальное видео" {
                     movie_boundary = true;
                     break;
                 }
-                if label == "Трекер: Всё для детей и родителей"
-                    && !name.to_lowercase().contains("фильмы")
-                {
+                if label == FAMILY && !name.to_lowercase().contains("фильмы") {
                     continue;
                 }
                 let id = decimal(required(option, "value")?)?;
-                let destination = if label == "Трекер: Программы, Операционные системы"
-                {
-                    &mut software
-                } else {
-                    &mut movies
-                };
                 if !destination.insert(id) {
                     return Err(Error::InvalidResponse("duplicate NNM-Club forum"));
                 }

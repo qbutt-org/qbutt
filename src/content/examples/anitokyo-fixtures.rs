@@ -75,7 +75,7 @@ async fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
                     "id": "500",
                     "parent": "100",
                     "aname": "1 серия",
-                    "scode": "<iframe src=\"/video.php?id=500&cat=1,5\"></iframe>"
+                    "scode": "<iframe src=\"/video.php?id=500&cat=1\"></iframe>"
                 }
             }
         },

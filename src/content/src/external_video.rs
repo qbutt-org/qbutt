@@ -24,16 +24,19 @@ pub async fn resolve_external_video(
     source_url: Url,
 ) -> Result<PlaybackMedia, ExternalVideoError> {
     reference.validate()?;
-    let VariantSelector::YummyAnimeVideo {
-        episode,
-        dubbing,
-        player,
-        ..
-    } = &reference.selector
-    else {
-        return Err(Error::InvalidReference.into());
+    let (episode, dubbing, player) = match &reference.selector {
+        VariantSelector::YummyAnimeVideo {
+            episode,
+            dubbing,
+            player,
+            ..
+        } => (episode, dubbing, player.as_str()),
+        VariantSelector::AniTokyoVideo {
+            episode, dubbing, ..
+        } => (episode, dubbing, "Плеер VK"),
+        _ => return Err(Error::InvalidReference.into()),
     };
-    let (command, identity) = match player.as_str() {
+    let (command, identity) = match player {
         "Плеер VK" => {
             let identity = vk_identity(&url)?;
             // The wrapper identifies one VK video; direct URLs keep access parameters.
@@ -45,7 +48,7 @@ pub async fn resolve_external_video(
             let selection = Selection {
                 episode: Some(episode.clone()),
                 translation_id: Some(dubbing.clone()),
-                player: Some(player.clone()),
+                player: Some(player.to_owned()),
                 ..Selection::default()
             };
             (

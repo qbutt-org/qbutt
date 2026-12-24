@@ -711,7 +711,7 @@ fn page(
                     "<optgroup label='Трекер: Всё для детей и родителей'>",
                     "<option value='1339'>Зарубежные Мультфильмы 21-го века (HD, FHD, UHD)</option>",
                     "<option value='735'>Аудиокниги для детей и родителей</option></optgroup>",
-                    "<optgroup label='Трекер: Видео. Кино, Театр, Муз.видео'>",
+                    "<optgroup label='&nbsp;Трекер: Видео (Кино, Театр, Муз.видео)'>",
                     "<option value='216'>Кино</option>{boundary}",
                     "<option value='257'>Клипы</option></optgroup>",
                     "<optgroup label='Трекер: Программы, Операционные системы'>",

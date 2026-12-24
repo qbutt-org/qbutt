@@ -29,6 +29,10 @@ pub(super) async fn exercise(catalog: &yummyanime::YummyAnime, state: &State) ->
         .search_with_updates("Aliases", |works| batches.push(works.to_vec()))
         .await?;
     assert_eq!(batches[0].len(), 40, "raw batch was held for metadata");
+    assert_eq!(
+        works[0].url.path(),
+        "/catalog/item/generated-%E2%80%93-alias-101"
+    );
     assert!(
         batches[0]
             .iter()
@@ -320,7 +324,7 @@ fn anime(id: u64) -> Value {
     };
     let mut work = json!({
         "anime_id": id,
-        "anime_url": format!("generated-alias-{id}"),
+        "anime_url": format!("generated-%E2%80%93-alias-{id}"),
         "title": title,
         "year": year,
         "remote_ids": {"myanimelist_id": mal}

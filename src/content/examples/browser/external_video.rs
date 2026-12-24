@@ -97,39 +97,57 @@ pub(super) async fn dispatch(handle: &BrowserHandle, edge: &mut BrowserClient) -
         unreachable!()
     };
     *player = "Плеер VK".into();
-    for identity in [
-        None,
-        Some("https://vkvideo.ru/video-1_3"),
-        Some("https://vkvideo.ru/video-1_2"),
+    let anitokyo = VariantRef {
+        publication: PublicationRef {
+            source: Source::AniTokyo,
+            id: "42".into(),
+        },
+        selector: VariantSelector::AniTokyoVideo {
+            id: 500,
+            group_id: 100,
+            episode: "1".into(),
+            dubbing: "Озвучка AniLibria".into(),
+        },
+    };
+    let wrapper = "https://ru.yummyani.me/iframeVK.html?id=-1_2";
+    let embed = "https://vk.com/video_ext.php?oid=-1&id=2&hash=fixture";
+    let canonical = "https://vkvideo.ru/video-1_2";
+    for (variant, page, player, expected) in [
+        (vk, source, wrapper, canonical),
+        (
+            anitokyo,
+            "https://anitokyo.tv/anime/42-generated.html".parse()?,
+            embed,
+            embed,
+        ),
     ] {
-        let pending = tokio::spawn({
-            let (handle, reference, source) = (handle.clone(), vk.clone(), source.clone());
-            async move {
-                resolve_external_video(
-                    &handle,
-                    BrowserChoice::Edge,
-                    &reference,
-                    "https://ru.yummyani.me/iframeVK.html?id=-1_2"
-                        .parse()
-                        .unwrap(),
-                    source,
-                )
-                .await
-            }
-        });
-        let wire = read(edge).await?;
-        assert_eq!(wire["url"], "https://vkvideo.ru/video-1_2");
-        let mut media = json!({"kind":"video","resolver":"direct",
+        for identity in [None, Some("https://vkvideo.ru/video-1_3"), Some(canonical)] {
+            let pending = tokio::spawn({
+                let (handle, reference, source) = (handle.clone(), variant.clone(), page.clone());
+                async move {
+                    resolve_external_video(
+                        &handle,
+                        BrowserChoice::Edge,
+                        &reference,
+                        player.parse().unwrap(),
+                        source,
+                    )
+                    .await
+                }
+            });
+            let wire = read(edge).await?;
+            assert_eq!(wire["url"], expected);
+            assert_eq!(wire["selection"]["episode"], "1");
+            assert_eq!(wire["selection"]["translationId"], "Озвучка AniLibria");
+            let mut media = json!({"kind":"video","resolver":"direct",
             "url":"https://media.example/author.mp4","selection":wire["selection"]});
-        if let Some(identity) = identity {
-            media["sourceUrl"] = json!(identity);
+            if let Some(identity) = identity {
+                media["sourceUrl"] = json!(identity);
+            }
+            write(edge, &json!({"id":wire["id"],"result":media})).await?;
+            let result = pending.await?;
+            assert_eq!(result.is_ok(), identity == Some(canonical));
         }
-        write(edge, &json!({"id":wire["id"],"result":media})).await?;
-        let result = pending.await?;
-        assert_eq!(
-            result.is_ok(),
-            identity == Some("https://vkvideo.ru/video-1_2")
-        );
     }
     println!(
         "external_video alloha_exact_selection=ok malformed_selection=rejected vk_source_identity=retained"
