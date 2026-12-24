@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/qbutt-org/qbutt/releases/download/v1.6.2/qbutt-1.6.2-windows-x64-setup.exe">
+  <a href="https://github.com/qbutt-org/qbutt/releases/download/v1.6.15/qbutt-1.6.15-windows-x64-setup.exe">
     <img alt="Download qbutt for Windows" src="https://img.shields.io/badge/DOWNLOAD-Windows-009df7?style=for-the-badge">
   </a>
   <a href="https://github.com/qbutt-org/qbutt/releases">
@@ -29,7 +29,7 @@
 
 <p align="center">
   <a href="https://qbutt-org.github.io/qbutt/en/">Website</a> /
-  <a href="https://github.com/qbutt-org/qbutt/releases/download/v1.6.2/qbutt-1.6.2-windows-x64.zip">Portable</a>
+  <a href="https://github.com/qbutt-org/qbutt/releases/download/v1.6.15/qbutt-1.6.15-windows-x64.zip">Portable</a>
 </p>
 
 ## Installation
@@ -53,7 +53,7 @@ curl -fsSL https://qbutt-org.github.io/qbutt/install.sh | sh
 
 It installs for the current user and installs qplay as an independent app. Open qbutt from the applications menu or run `~/.local/bin/qbutt`.
 
-For manual installation, download [qbutt-1.6.2-linux-x64.tar.gz](https://github.com/qbutt-org/qbutt/releases/download/v1.6.2/qbutt-1.6.2-linux-x64.tar.gz), extract it, and run `./install.sh`.
+For manual installation, download [qbutt-1.6.15-linux-x64.tar.gz](https://github.com/qbutt-org/qbutt/releases/download/v1.6.15/qbutt-1.6.15-linux-x64.tar.gz), extract it, and run `./install.sh`.
 
 Run `./qbutt` without installation to use the normal qbutt profile. For a separate portable profile, use `./qbutt --profile=/absolute/path/to/profile`. Close qbutt before installation, updates, or removal. `./uninstall.sh` from the bundle or installation directory preserves settings, downloads, and the independent qplay installation.
 

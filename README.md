@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/qbutt-org/qbutt/releases/download/v1.6.2/qbutt-1.6.2-windows-x64-setup.exe">
+  <a href="https://github.com/qbutt-org/qbutt/releases/download/v1.6.15/qbutt-1.6.15-windows-x64-setup.exe">
     <img alt="Скачать qbutt для Windows" src="https://img.shields.io/badge/%D0%A1%D0%9A%D0%90%D0%A7%D0%90%D0%A2%D0%AC-Windows-009df7?style=for-the-badge">
   </a>
   <a href="https://github.com/qbutt-org/qbutt/releases">
@@ -29,7 +29,7 @@
 
 <p align="center">
   <a href="https://qbutt-org.github.io/qbutt/">Сайт</a> /
-  <a href="https://github.com/qbutt-org/qbutt/releases/download/v1.6.2/qbutt-1.6.2-windows-x64.zip">Portable</a>
+  <a href="https://github.com/qbutt-org/qbutt/releases/download/v1.6.15/qbutt-1.6.15-windows-x64.zip">Portable</a>
 </p>
 
 ## Установка
@@ -53,7 +53,7 @@ curl -fsSL https://qbutt-org.github.io/qbutt/install.sh | sh
 
 Приложение устанавливается текущему пользователю; qplay устанавливается отдельно вместе с ним. Открывайте qbutt из меню приложений или командой `~/.local/bin/qbutt`.
 
-Для ручной установки скачайте [qbutt-1.6.2-linux-x64.tar.gz](https://github.com/qbutt-org/qbutt/releases/download/v1.6.2/qbutt-1.6.2-linux-x64.tar.gz), распакуйте и выполните `./install.sh`.
+Для ручной установки скачайте [qbutt-1.6.15-linux-x64.tar.gz](https://github.com/qbutt-org/qbutt/releases/download/v1.6.15/qbutt-1.6.15-linux-x64.tar.gz), распакуйте и выполните `./install.sh`.
 
 Без установки можно запустить `./qbutt`: он использует обычный профиль qbutt. Для отдельного переносимого профиля укажите `./qbutt --profile=/полный/путь/к/профилю`. Перед установкой, обновлением и удалением закройте qbutt. `./uninstall.sh` из пакета или папки установки сохраняет настройки, загрузки и самостоятельный qplay.
 

@@ -10,10 +10,10 @@ main() {
     product=${1-qbutt}
     case "$product" in
         qbutt)
-            version=1.6.13
-            file=qbutt-1.6.13-linux-x64.tar.gz
-            size=535907242
-            sha256=eefd3e6676ded0aa359f36164fc98a6518fe118134858c80d00897ac7a60fad0
+            version=1.6.15
+            file=qbutt-1.6.15-linux-x64.tar.gz
+            size=536241002
+            sha256=3615ff8eb6e3562d697b4d0d5885fb59e095e5b3731bb1dc9f5dfa2b2ca9af52
             ;;
         qplay)
             version=1.4.6
